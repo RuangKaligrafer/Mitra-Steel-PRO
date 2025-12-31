@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pola Potong Plat - Mitra Steel Tools</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f58220", // Orange from MK Steel logo
+              "primary-dark": "#d66a0e",
+              "secondary": "#636466", // Grey from MK Steel logo
+              "background-light": "#f6f7f8",
+              "background-dark": "#121212", // Darker background for modern look
+              "surface-light": "#ffffff",
+              "surface-dark": "#1e1e1e",
+              "surface-card": "#252525",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>.grid-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .grid-pattern {
+            background-color: #2a2a2a;
+            background-image: radial-gradient(#404040 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display flex flex-col min-h-screen overflow-x-hidden">
+<header class="sticky top-0 z-50 w-full border-b border-gray-800 bg-surface-dark/95 backdrop-blur-md">
+<div class="px-6 lg:px-10 py-3 flex items-center justify-between">
+<div class="flex items-center gap-4 text-white">
+<img src="assets/images/logo.png" alt="MK STEEL Logo" class="h-12" style="mix-blend-mode: multiply;">
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-gray-400 hover:text-primary text-sm font-medium transition-colors" href="index.html">Home</a>
+<a class="text-gray-400 hover:text-primary text-sm font-medium transition-colors" href="index.html">Calculator</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-0.5" href="layout.html">Pattern Layout</a>
+<a class="text-gray-400 hover:text-primary text-sm font-medium transition-colors" href="export.html">Export</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-card text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-gray-700" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDvatE4JKRgiA6Xg8ILJHtJ0DrXErk6tU-QFkmsitUT9xfs1VgaBl_2UYodfRZfMub72dcZ1nGfiS1CdTASi11fTExDJpuizyCpa_0FCbJiS7JA6trnhOiU5ywsIskuGDEldYgDGYDZCpN7wAIwK7uTU07u7tL-nWPtEnxt5ozRKlovG9BmJyFgKfv_gikdZOqOdjysF-IXNGwFD57atmt92FKusQKv-tug9nj95r53bBO4GOmZxdVjD35DupAlvqp1gIfVAavv0kAO");'>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col p-4 lg:p-8 max-w-[1600px] mx-auto w-full gap-6">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-2">
+<div>
+<h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-white">Pattern Layout</h1>
+<p class="text-gray-400 mt-1">Visualize and optimize cutting patterns on the plate.</p>
+</div>
+<div class="flex gap-3">
+<button class="inline-flex items-center justify-center rounded-lg border border-gray-700 bg-surface-dark px-4 py-2 text-sm font-medium text-gray-300 shadow-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-colors">
+<span class="material-symbols-outlined mr-2 text-[20px]">history</span>
+                    Load Previous
+                </button>
+<button class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 transition-colors">
+<span class="material-symbols-outlined mr-2 text-[20px]">save</span>
+                    Save Project
+                </button>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-6 h-full flex-grow">
+<aside class="w-full lg:w-[320px] flex flex-col gap-6 shrink-0">
+<div class="bg-surface-dark rounded-xl border border-gray-700 shadow-lg p-5 flex flex-col gap-5">
+<div class="flex items-center gap-2 mb-1 border-b border-gray-700 pb-3">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h3 class="font-bold text-white">Manual Shape Input</h3>
+</div>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Shape Type</label>
+<select class="block w-full rounded-md border-gray-600 bg-surface-card px-3 py-2.5 text-sm text-white focus:border-primary focus:ring-primary">
+<option>Rectangle / Gutter</option>
+<option>Custom Polygon</option>
+<option>L-Shape</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-gray-400">Length (mm)</label>
+<input class="block w-full rounded-md border-gray-600 bg-surface-card px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary focus:ring-primary" type="number" value="2400"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-gray-400">Width (mm)</label>
+<input class="block w-full rounded-md border-gray-600 bg-surface-card px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary focus:ring-primary" type="number" value="150"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-gray-400">Label / ID</label>
+<input class="block w-full rounded-md border-gray-600 bg-surface-card px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-primary focus:ring-primary" type="text" value="#4 Custom Piece"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-gray-400">Quantity</label>
+<div class="flex rounded-md shadow-sm">
+<button class="relative -mr-px inline-flex items-center rounded-l-md border border-gray-600 bg-surface-card px-3 py-2 text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<input class="block w-full min-w-0 flex-1 border-gray-600 bg-surface-card text-center text-sm text-white focus:border-primary focus:ring-primary z-10" type="number" value="1"/>
+<button class="relative -ml-px inline-flex items-center rounded-r-md border border-gray-600 bg-surface-card px-3 py-2 text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 inline-flex items-center justify-center rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white shadow-lg hover:bg-primary-dark transition-all transform active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-dark">
+<span class="material-symbols-outlined mr-2">add_circle</span>
+                        Add to Workspace
+                    </button>
+</div>
+<div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<div>
+<h4 class="text-sm font-semibold text-primary mb-1">Tip: Auto-Nesting</h4>
+<p class="text-xs text-gray-400 leading-relaxed">
+                                Double click empty canvas area to auto-arrange shapes. Right-click shapes for more options.
+                            </p>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark rounded-xl border border-gray-700 p-4">
+<h4 class="text-sm font-bold text-white mb-3 border-b border-gray-700 pb-2">Current Statistics</h4>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs text-gray-400">Total Pieces</span>
+<span class="text-sm font-semibold text-white">3</span>
+</div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs text-gray-400">Used Area</span>
+<span class="text-sm font-semibold text-primary">1.8 m²</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-gray-400">Waste</span>
+<span class="text-sm font-semibold text-red-400">0.5 m²</span>
+</div>
+</div>
+</aside>
+<section class="flex-1 flex flex-col gap-4 min-h-[600px]">
+<div class="bg-surface-dark rounded-xl border border-gray-700 p-3 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+<div class="flex items-center gap-6 px-2">
+<div class="flex flex-col">
+<span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Plate Size</span>
+<span class="text-sm font-bold text-white">1219mm x 2438mm</span>
+</div>
+<div class="h-8 w-px bg-gray-700"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Utilization</span>
+<span class="text-sm font-bold text-primary">78.5%</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="p-2 rounded-lg hover:bg-gray-700 text-gray-400 hover:text-white transition-colors tooltip" title="Grid Snapping">
+<span class="material-symbols-outlined text-[20px]">grid_on</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-gray-700 text-gray-400 hover:text-white transition-colors tooltip" title="Rotate Selection">
+<span class="material-symbols-outlined text-[20px]">rotate_right</span>
+</button>
+<div class="h-6 w-px bg-gray-700 mx-1"></div>
+<button class="p-2 rounded-lg hover:bg-gray-700 text-gray-400 hover:text-white transition-colors tooltip" title="Zoom Out">
+<span class="material-symbols-outlined text-[20px]">zoom_out</span>
+</button>
+<span class="text-xs font-mono text-gray-500 min-w-[3ch] text-center">100%</span>
+<button class="p-2 rounded-lg hover:bg-gray-700 text-gray-400 hover:text-white transition-colors tooltip" title="Zoom In">
+<span class="material-symbols-outlined text-[20px]">zoom_in</span>
+</button>
+<div class="h-6 w-px bg-gray-700 mx-1"></div>
+<button class="p-2 rounded-lg hover:bg-red-900/30 text-gray-400 hover:text-red-400 transition-colors tooltip" title="Delete Selection">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<div class="flex-1 bg-[#151515] rounded-xl border border-gray-800 overflow-hidden relative shadow-inner flex items-center justify-center p-8">
+<div class="relative w-full max-w-[800px] aspect-[1/2] lg:aspect-[1.8] bg-surface-card shadow-2xl grid-pattern border border-gray-600 ring-1 ring-white/5">
+<div class="absolute -top-7 left-0 w-full text-center text-xs font-mono text-gray-500">2438 mm</div>
+<div class="absolute -left-8 top-0 h-full flex items-center text-xs font-mono text-gray-500" style="writing-mode: vertical-rl; transform: rotate(180deg);">1219 mm</div>
+<div class="absolute top-[10%] left-[5%] w-[30%] h-[15%] bg-primary/20 border-2 border-primary rounded cursor-move group hover:bg-primary/30 transition-colors z-10 flex items-center justify-center shadow-lg shadow-black/20">
+<div class="absolute -top-7 left-0 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">720x360</div>
+<span class="text-primary font-bold text-xs select-none drop-shadow-sm">#1 Gutter</span>
+<div class="absolute -right-1 -bottom-1 size-2.5 bg-primary border border-white cursor-se-resize rounded-sm"></div>
+</div>
+<div class="absolute top-[10%] left-[37%] w-[30%] h-[15%] bg-gray-700/50 border border-gray-500 rounded cursor-move hover:bg-gray-600/50 hover:border-gray-400 transition-colors flex items-center justify-center">
+<span class="text-gray-300 font-bold text-xs select-none">#2 Gutter</span>
+</div>
+<div class="absolute top-[27%] left-[5%] w-[15%] h-[40%] bg-gray-700/50 border border-gray-500 rounded cursor-move hover:bg-gray-600/50 hover:border-gray-400 transition-colors flex items-center justify-center">
+<span class="text-gray-300 font-bold text-xs select-none rotate-90">#3 Frame</span>
+</div>
+<div class="absolute top-[40%] left-[18%] w-[15%] h-[25%] bg-red-900/20 border-2 border-dashed border-red-500 rounded cursor-move flex items-center justify-center animate-pulse z-20">
+<span class="text-red-500 font-bold text-xs select-none rotate-90 drop-shadow-md">! Collision</span>
+</div>
+<div class="absolute bottom-0 right-0 w-[40%] h-[30%] bg-gray-800/30 border-t border-l border-dashed border-gray-600 flex items-end justify-end p-2 pointer-events-none">
+<span class="text-[10px] text-gray-600 uppercase tracking-widest font-semibold">Usable Scrap</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-surface-dark p-4 rounded-xl border border-gray-700 shadow-lg">
+<div class="flex gap-4 text-sm text-gray-400">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-primary/20 border border-primary"></div>
+<span>Active</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-gray-700 border border-gray-500"></div>
+<span>Placed</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-red-900/30 border border-red-500"></div>
+<span>Overlap</span>
+</div>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none inline-flex items-center justify-center rounded-lg border border-gray-600 bg-transparent px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white hover:border-gray-500 transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]">print</span>
+                            Print Layout
+                        </button>
+<button class="flex-1 sm:flex-none inline-flex items-center justify-center rounded-lg bg-gray-100 px-4 py-2 text-sm font-bold text-gray-900 hover:bg-white transition-colors shadow-md">
+<span class="material-symbols-outlined mr-2 text-[18px]">download</span>
+                            Export PDF
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script src="js/app.js"></script>
+</body></html>

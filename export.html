@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Export to PDF - Bending Calc Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F7861C", // MK Steel Orange
+                        "primary-dark": "#d96d0d",
+                        "secondary": "#5B5B5B", // MK Steel Grey
+                        "background-dark": "#121212", // Deep dark background
+                        "surface-dark": "#1E1E1E", // Slightly lighter for cards
+                        "surface-light": "#2D2D2D", // For inputs/elements
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .form-input {
+                @apply bg-surface-light border-secondary/50 text-white placeholder-gray-500 focus:border-primary focus:ring-1 focus:ring-primary/50;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-white min-h-screen flex flex-col overflow-x-hidden group/design-root antialiased">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-secondary/30 bg-surface-dark px-4 md:px-10 py-4 sticky top-0 z-50 shadow-md">
+<div class="flex items-center gap-4">
+<img src="assets/images/logo.png" alt="MK STEEL Logo" class="h-12" style="mix-blend-mode: multiply;">
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-gray-300 hover:text-primary transition-colors text-sm font-medium leading-normal" href="index.html">Home</a>
+<a class="text-gray-300 hover:text-primary transition-colors text-sm font-medium leading-normal" href="index.html">Calculator</a>
+<a class="text-gray-300 hover:text-primary transition-colors text-sm font-medium leading-normal" href="layout.html">Pattern Layout</a>
+<a class="text-white font-semibold hover:text-primary transition-colors text-sm leading-normal border-b-2 border-primary pb-0.5" href="export.html">Export</a>
+</div>
+<button class="flex min-w-[40px] md:min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20">
+<span class="hidden md:inline truncate">Sign In</span>
+<span class="md:hidden material-symbols-outlined text-sm">login</span>
+</button>
+</div>
+</header>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-10">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1 gap-8">
+<div class="flex flex-wrap justify-between gap-3 px-4">
+<div class="flex min-w-72 flex-col gap-2">
+<div class="flex items-center gap-2 text-gray-400 hover:text-primary cursor-pointer transition-colors w-fit group">
+<span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="text-sm font-medium">Back to Editor</span>
+</div>
+<h1 class="text-white tracking-tight text-[32px] md:text-4xl font-bold leading-tight">Export Design to PDF</h1>
+<p class="text-gray-400 text-sm font-normal leading-normal max-w-2xl">Finalize your project details before downloading the technical report. All dimensions are in millimeters unless specified.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 px-4">
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-dark rounded-xl border border-secondary/30 p-5 shadow-xl overflow-hidden">
+<div class="flex items-center justify-between mb-4 pb-4 border-b border-secondary/30">
+<h3 class="font-bold text-white text-lg">Project Summary</h3>
+<span class="bg-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded border border-primary/30 tracking-wide uppercase">Draft Preview</span>
+</div>
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg mb-6 border border-secondary/50 relative overflow-hidden group shadow-inner" data-alt="Technical blueprint wireframe of a bent steel plate with dimension lines on a dark grid background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtLIYDgp9Vcg_NZ4kMGqHvHXDYh_vDR1MBMd7EOJ0XQ_mIg4rcNgjkDIWr5aAkIsxQ6XX7F5bBbyW0wgTGTpCtDDnANMWonSWOYdYIYzLwTol7naHtmrzmagw8rrIONiZqOBW1zDU8lRpM1vU8CKBTI0rNr5_qfVzrY1emD3DmvtfPlHGOSwEBG7QRs7Wvha6eVH0KrahzrRYO3Qvh0tceW39odfCBLwzC6PqtAbuH_Nd-AY904PmmGo5zEDEkgEzRYZr7SPxGiwAb");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex flex-col">
+<span class="text-primary text-[10px] font-bold uppercase tracking-wider mb-0.5">Project ID</span>
+<span class="text-white text-sm font-mono font-bold">#MK-4021</span>
+</div>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md rounded p-1.5 border border-white/10">
+<span class="material-symbols-outlined text-white text-lg">3d_rotation</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center p-2 rounded hover:bg-white/5 transition-colors">
+<span class="text-gray-400 text-sm">Dimensions</span>
+<span class="font-medium text-white text-sm font-mono">1200 x 2400 mm</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded hover:bg-white/5 transition-colors">
+<span class="text-gray-400 text-sm">Thickness</span>
+<span class="font-medium text-white text-sm font-mono">12 mm</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded hover:bg-white/5 transition-colors">
+<span class="text-gray-400 text-sm">Material Grade</span>
+<span class="font-medium text-primary text-sm font-bold">SS 304</span>
+</div>
+<div class="flex justify-between items-center p-2 rounded hover:bg-white/5 transition-colors">
+<span class="text-gray-400 text-sm">Bending Radius</span>
+<span class="font-medium text-white text-sm font-mono">R15</span>
+</div>
+<div class="h-px w-full bg-secondary/30 my-2"></div>
+<div class="flex justify-between items-center p-2">
+<span class="text-gray-400 text-sm">Est. Weight</span>
+<span class="font-bold text-xl text-white">45.2 <span class="text-sm font-normal text-gray-500">kg</span></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark p-4 rounded-xl flex gap-3 items-start border border-l-4 border-l-primary border-y-secondary/20 border-r-secondary/20 shadow-lg">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">info</span>
+<p class="text-sm text-gray-300 leading-relaxed">Ensure the specifications above match your requirements. The exported PDF includes a scannable QR code for production tracking at our facility.</p>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="bg-surface-dark rounded-xl border border-secondary/30 p-6 md:p-8 shadow-xl h-full flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<h2 class="text-white text-2xl font-bold mb-1 flex items-center gap-2">
+                                Report Configuration
+                            </h2>
+<p class="text-gray-400 text-sm mb-8">Enter client details to personalize the bending report.</p>
+<div class="flex flex-col gap-6 flex-grow relative z-10">
+<label class="flex flex-col w-full group">
+<p class="text-gray-300 text-sm font-medium leading-normal pb-2 group-focus-within:text-primary transition-colors">Full Name</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg h-14 p-[15px] text-base font-normal leading-normal transition-all" placeholder="Enter your full name" value="Budi Santoso"/>
+</label>
+<label class="flex flex-col w-full group">
+<p class="text-gray-300 text-sm font-medium leading-normal pb-2 group-focus-within:text-primary transition-colors">WhatsApp Number</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg shadow-sm">
+<div class="flex items-center justify-center px-4 bg-surface-light border border-secondary/50 border-r-0 rounded-l-lg text-gray-400 font-medium select-none">
+                                            +62
+                                        </div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden h-14 p-[15px] rounded-r-none border-r-0 text-base font-normal leading-normal transition-all rounded-l-none focus:z-10" placeholder="812 3456 7890" value=""/>
+<div class="text-gray-400 flex border border-secondary/50 bg-surface-light items-center justify-center px-4 rounded-r-lg border-l-0">
+<span class="material-symbols-outlined group-focus-within:text-primary transition-colors">chat</span>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                                        We respect your privacy. No spam.
+                                    </p>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-gray-300 text-sm font-medium leading-normal pb-2">Date Issued</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg opacity-60">
+<input class="form-input cursor-not-allowed flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-l-lg bg-black/20 h-14 p-[15px] text-base font-normal leading-normal" readonly="" value="24 October 2023"/>
+<div class="text-gray-400 flex border border-secondary/50 bg-black/20 items-center justify-center px-4 rounded-r-lg border-l-0">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+</div>
+</label>
+<div class="flex-grow"></div>
+<div class="flex flex-col sm:flex-row gap-4 pt-6 mt-4 border-t border-secondary/30">
+<button class="flex-1 h-12 px-6 rounded-lg bg-transparent border border-secondary hover:border-white text-gray-300 hover:text-white font-bold transition-colors text-sm uppercase tracking-wide">
+                                        Cancel
+                                    </button>
+<button class="flex-[2] h-12 px-6 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold shadow-lg shadow-orange-900/40 flex items-center justify-center gap-2 transition-all transform active:scale-[0.98] text-sm uppercase tracking-wide">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+                                        Generate &amp; Download PDF
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="js/app.js"></script>
+</body></html>
